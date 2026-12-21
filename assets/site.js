@@ -6,11 +6,27 @@ const panel = document.querySelector('.mobile-panel');
 const concierge = document.querySelector('.floating-concierge');
 let lastFocus = null;
 
+/* Rolagem suave (Lenis). Desligada para quem pediu menos movimento; no toque o celular rola nativo. */
+let lenis = null;
+if(!reduce && typeof window.Lenis === 'function'){
+  lenis = new window.Lenis({lerp: 0.1});
+  panel?.setAttribute('data-lenis-prevent', '');
+  document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    const alvo = id.length > 1 && document.getElementById(decodeURIComponent(id.slice(1)));
+    if(!alvo) return;
+    e.preventDefault();
+    lenis.scrollTo(alvo); /* o Lenis já desconta o scroll-padding-top do CSS */
+    history.pushState(null, '', id);
+  }));
+}
+
 function closeMenu(){
   if(!menu || !panel) return;
   panel.classList.remove('open');
   menu.setAttribute('aria-expanded','false');
   document.body.style.overflow = '';
+  lenis?.start();
   if(lastFocus?.isConnected) lastFocus.focus();
 }
 
@@ -23,6 +39,7 @@ if(menu && panel){
       panel.classList.add('open');
       menu.setAttribute('aria-expanded','true');
       document.body.style.overflow = 'hidden';
+      lenis?.stop();
       panel.querySelector('a')?.focus();
     }
   });
@@ -30,6 +47,7 @@ if(menu && panel){
     panel.classList.remove('open');
     menu.setAttribute('aria-expanded','false');
     document.body.style.overflow = '';
+    lenis?.start();
   }));
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape' && panel.classList.contains('open')) closeMenu();
@@ -56,13 +74,173 @@ function onScroll(){
       header.style.setProperty('--scroll', height > 0 ? `${Math.min(100, (y / height) * 100)}%` : '0%');
     }
     if(concierge){
-      concierge.classList.toggle('is-Ready', y > 520);
+      const ab = document.querySelector('[data-abertura]');
+      concierge.classList.toggle('is-Ready', y > (ab ? ab.offsetHeight - innerHeight * .4 : 520));
     }
     ticking = false;
   });
 }
 addEventListener('scroll', onScroll, {passive: true});
 onScroll();
+
+/* Abertura da home: o logo no seco, depois a câmera mergulha no V.
+   O V vira janela, a foto passa por dentro dele e toma a tela; aí entra a frase.
+   p vai de 0 a 1 enquanto o palco fica preso. */
+const lim = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const trecho = (p, a, b) => lim((p - a) / (b - a));
+const saida = t => 1 - Math.pow(1 - t, 3);
+const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const abertura = document.querySelector('[data-abertura]');
+let quadroAbertura = null;
+if(abertura && !reduce){
+  const palco = abertura.querySelector('.ab-palco');
+  const logo = abertura.querySelector('.ab-logo');
+  const cena = abertura.querySelector('.ab-cena');
+  const camera = cena.querySelector('[data-camera]');
+  const marca = cena.querySelector('[data-marca]');
+  const quadro = abertura.querySelector('.ab-quadro');
+  const retrato = abertura.querySelector('.ab-retrato');
+  const linhas = [...abertura.querySelectorAll('.ab-titulo .ab-linha > span')];
+  const sub = abertura.querySelector('.ab-sub'), acoes = abertura.querySelector('.ab-acoes');
+  const dica = abertura.querySelector('.ab-dica');
+  /* O V do símbolo, nas unidades do desenho, e o ponto onde a câmera mira (o meio da quina do V). */
+  const V = [[0, 546.6], [243, 707], [536, 513.6], [536, 608.6], [243, 802], [0, 641.6]];
+  const MU = 243, MV = 754.5;
+  let W = 1, H = 1, k0 = 1, k1 = 1, kc = 1, F0x = 0, F0y = 0, curso = 1, rdx = 0, rdy = 0, visivel = true;
+  /* No fundo claro o símbolo do cabeçalho troca para as cores reais (J preto, gema dourada). */
+  const simboloTopo = header?.querySelector('.brand-lockup img');
+  const SIMBOLO_ESCURO = simboloTopo?.getAttribute('src'), SIMBOLO_CLARO = '/assets/brand/simbolo-claro.svg';
+  if(simboloTopo) new Image().src = SIMBOLO_CLARO;
+  let topoClaro = null;
+  const cabecalho = (sobre, claro) => {
+    header?.classList.toggle('sobre-abertura', sobre);
+    if(claro === topoClaro) return;
+    topoClaro = claro;
+    header?.classList.toggle('sobre-claro', claro);
+    if(simboloTopo) simboloTopo.src = claro ? SIMBOLO_CLARO : SIMBOLO_ESCURO;
+  };
+  abertura.classList.add('is-ativa');
+  const medir = () => {
+    W = palco.clientWidth; H = palco.clientHeight;
+    cena.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const rp = palco.getBoundingClientRect(), rl = logo.getBoundingClientRect();
+    /* O logo-claro.svg tem viewBox 122 52 396 170; o símbolo fica em translate(133.6 64) scale(.1823). */
+    const s = rl.width / 396, lx = rl.left - rp.left, ly = rl.top - rp.top;
+    marca.setAttribute('transform', `translate(${lx} ${ly}) scale(${s}) translate(-122 -52)`);
+    k0 = .1823 * s;
+    F0x = lx + 11.6 * s + k0 * MU;
+    F0y = ly + 12 * s + k0 * MV;
+    /* Escala em que a faixa do V (95 unidades de espessura, lados com inclinação .66) cobre a tela toda. */
+    kc = (H + .66 * W) / 95;
+    k1 = kc * 1.35;
+    curso = Math.max(1, abertura.offsetHeight - palco.offsetHeight);
+    const antes = retrato.style.transform;
+    retrato.style.transform = 'none';
+    const rr = retrato.getBoundingClientRect();
+    retrato.style.transform = antes;
+    rdx = W / 2 - (rr.left - rp.left + rr.width / 2);
+    rdy = H / 2 - (rr.top - rp.top + rr.height * .4);
+  };
+  medir();
+  addEventListener('resize', medir);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      if(!visivel) cabecalho(false, false);
+    }).observe(abertura);
+  }
+  quadroAbertura = () => {
+    if(!visivel) return;
+    const p = lim(-abertura.getBoundingClientRect().top / curso);
+    const z = trecho(p, .04, .72);
+    const k = k0 * Math.pow(k1 / k0, z * z * (3 - 2 * z));
+    const c = suave(trecho(p, .02, .38));
+    const Fx = F0x + (W / 2 - F0x) * c, Fy = F0y + (H / 2 - F0y) * c;
+    camera.setAttribute('transform', `translate(${Fx.toFixed(2)} ${Fy.toFixed(2)}) scale(${k.toFixed(5)}) translate(${-MU} ${-MV})`);
+    quadro.style.clipPath = 'polygon(' + V.map(([u, v]) => `${(Fx + (u - MU) * k).toFixed(1)}px ${(Fy + (v - MV) * k).toFixed(1)}px`).join(',') + ')';
+    quadro.style.opacity = trecho(p, .03, .1);
+    marca.style.opacity = 1 - trecho(p, .01, .08);
+    dica.style.opacity = abertura.classList.contains('is-pronta') ? 1 - trecho(p, 0, .03) : '';
+    const r = suave(trecho(p, .42, .8));
+    retrato.style.transform = `translate3d(${(rdx * (1 - r)).toFixed(1)}px,${(rdy * (1 - r)).toFixed(1)}px,0) scale(${(1.16 - .16 * r).toFixed(4)})`;
+    linhas.forEach((l, i) => {
+      const t = saida(trecho(p, .72 + i * .045, .84 + i * .045));
+      l.style.transform = `translate3d(0,${((1 - t) * 108).toFixed(2)}%,0)`;
+    });
+    sub.style.opacity = trecho(p, .84, .93);
+    acoes.style.opacity = trecho(p, .87, .96);
+    /* Texto do cabeçalho escuro enquanto a faixa dele ainda é fundo claro (menos de 3 de 5 pontos dentro do V). */
+    let dentro = 0;
+    for(let i = 0; i < 5; i++){
+      const u = MU + ((W * (i + .5) / 5) - Fx) / k, v = MV + (36 - Fy) / k;
+      const topo = u <= 243 ? 546.6 + 160.4 * u / 243 : 707 - 193.4 * (u - 243) / 293;
+      if(u >= 0 && u <= 536 && v >= topo && v <= topo + 95) dentro++;
+    }
+    cabecalho(p < 1, dentro < 3);
+  };
+}
+
+/* Carregamento da home: o J dourado se monta enquanto fontes e foto carregam.
+   Fica no mínimo 1,5 s (para a montagem aparecer) e no máximo 7 s. */
+const carregando = document.querySelector('[data-carregando]');
+if(carregando && reduce) carregando.remove();
+if(carregando && !reduce){
+  const raiz = document.documentElement;
+  raiz.classList.add('carregando-ativo');
+  lenis?.stop();
+  const camadas = [...carregando.querySelectorAll('[data-car]')];
+  const num = carregando.querySelector('.car-num'), fio = carregando.querySelector('.car-trilho i');
+  const foto = document.querySelector('.ab-retrato img');
+  const tarefas = [
+    document.fonts ? document.fonts.ready : null,
+    foto && foto.decode ? foto.decode() : null,
+    document.readyState === 'complete' ? null : new Promise(r => addEventListener('load', r, {once: true}))
+  ];
+  let feitas = 0;
+  tarefas.forEach(t => Promise.resolve(t).catch(() => {}).then(() => { feitas++; }));
+  const t0 = performance.now(), MIN = 1500, MAX = 7000;
+  let mostrado = 0, acabou = false;
+  const sair = () => {
+    carregando.classList.add('saindo');
+    abertura?.classList.add('is-pronta');
+    const fim = () => {
+      if(acabou) return;
+      acabou = true;
+      carregando.remove();
+      raiz.classList.remove('carregando-ativo');
+      lenis?.start();
+    };
+    carregando.addEventListener('transitionend', e => { if(e.target === carregando) fim(); });
+    setTimeout(fim, 1300);
+  };
+  const passo = agora => {
+    /* Anda com o tempo, mas só passa de cada degrau quando a tarefa dele termina; no fim, só com tudo pronto. */
+    const teto = feitas >= tarefas.length ? 1 : .3 + .6 * feitas / tarefas.length;
+    let meta = Math.min(teto, (agora - t0) / MIN);
+    if(agora - t0 > MAX) meta = 1;
+    mostrado += (meta - mostrado) * .12;
+    if(meta >= 1 && mostrado > .985) mostrado = 1;
+    const fases = [lim(mostrado / .4), lim((mostrado - .3) / .4), lim((mostrado - .6) / .4)];
+    const sobe = [260, 200, 150];
+    camadas.forEach((g, i) => {
+      g.style.transform = `translateY(${((1 - saida(fases[i])) * sobe[i]).toFixed(1)}px)`;
+      g.style.opacity = fases[i];
+    });
+    num.textContent = Math.round(mostrado * 100);
+    fio.style.transform = `scaleX(${mostrado.toFixed(3)})`;
+    if(mostrado >= 1){ setTimeout(sair, 280); return; }
+    requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+} else {
+  abertura?.classList.add('is-pronta');
+}
+
+/* Um só laço de quadros: rolagem suave + abertura */
+if(lenis || quadroAbertura){
+  const laco = t => { lenis?.raf(t); quadroAbertura?.(t); requestAnimationFrame(laco); };
+  requestAnimationFrame(laco);
+}
 
 /* Cursor Spotlight Effect on Cards */
 if(!reduce && window.matchMedia('(pointer: fine)').matches){
@@ -114,7 +292,7 @@ if(inst){
         {label: 'FINANCEIRO', rule: 'Investimento total / Novos clientes', divVal: 'CAC R$ 340', aliVal: 'CAC R$ 310 (Regime Competência)', line: '44%'}
       ],
       bridge: 'Ponte: Mídia (R$ 36,5k) ÷ 118 Contratos Pagos no CRM = CAC Real R$ 310',
-      headline: 'Atribuição ligada ao contrato assinado, não ao clique.',
+      headline: 'Atribuição ligada ao contrato assinado.',
       sub: 'UTMs higienizadas + ID único + janela comercial auditada'
     },
     caixa: {
