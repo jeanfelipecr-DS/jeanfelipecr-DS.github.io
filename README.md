@@ -1,29 +1,23 @@
 # jeanfelipecr-DS.github.io
 
-Portfólio pessoal - **Jean Felipe Carneiro** — Analista de Dados · Analytics Engineering.
+Site de **Jean Felipe Carneiro**: Consultoria de Dados · Fundação dos Dados.
 
 🔗 **No ar:** https://jeanfelipecr-ds.github.io
 
-Página única estática (HTML/CSS/JS, sem build). Construo a **fundação de dados** que faz o número bater e virar decisão — governança, linhagem, dono, qualidade e métrica — da ingestão na nuvem (Cloud Run → BigQuery, raw → silver → gold) aos dashboards executivos. Cada projeto leva a etiqueta da camada da fundação que constrói. Site **bilíngue (PT/EN)** com toggle no menu; abre no idioma do navegador.
+Site estático (HTML, CSS e JS, sem build), com 24 páginas: início, serviços, diagnóstico, projetos (4 demonstrações), sobre, conteúdos (4 análises curtas e 8 guias), contato e privacidade. O diagnóstico guiado roda no navegador e abre o WhatsApp com o resumo pronto; nada é guardado.
 
-> Todo trabalho de cliente mostrado aqui é **anonimizado** e usa dados fictícios. Sem nomes, números ou credenciais reais.
+## De onde veio
 
-**Stack:** BigQuery · SQL · Python · Google Cloud · Power BI · Meta Ads API
+O site foi criado pelo **Lucas** em outubro de 2026 e publicado em `jeanfelipe.marketingcore.com.br`. Em 21/12/2026 foi replicado aqui igual ao original, com três ajustes de hospedagem e nenhum de texto ou visual:
 
----
+1. sem o beacon do Cloudflare Web Analytics, que pertence à hospedagem de lá;
+2. sem o `<meta name="robots" content="noindex,follow">`, para o site aparecer no Google;
+3. `og:image` com o endereço completo, para a prévia de link funcionar.
 
-<details>
-<summary>🇬🇧 <b>English</b></summary>
+O portfólio anterior (página única bilíngue, out/2026) está no histórico do git, no commit `435dc9f`.
 
-<br>
+## Outras pastas
 
-Personal portfolio - **Jean Felipe Carneiro** — Data Analyst · Analytics Engineering.
+- `marca/`: kit da marca (logos, símbolos, `tokens.css`), gerado por `marca/_fonte/gerar_marca.py`. Para mudar a marca, edite o gerador e rode de novo.
 
-🔗 **Live:** https://jeanfelipecr-ds.github.io
-
-Single static page (HTML/CSS/JS, no build step). I build the **data foundations** that turn into decisions — governance, lineage, ownership, quality and metrics — from cloud ingestion (Cloud Run → BigQuery, raw → silver → gold) to executive dashboards. Each project is tagged with the foundation layer it builds. **Bilingual (PT/EN)** with a toggle in the nav; opens in the visitor's browser language.
-
-> All client work shown here is **anonymized** and uses demo data. No real company names, figures or credentials.
-
-**Stack:** BigQuery · SQL · Python · Google Cloud · Power BI · Meta Ads API
-</details>
+> Todo trabalho de cliente mostrado aqui usa dados fictícios. Sem nomes, números ou credenciais reais.
