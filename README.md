@@ -16,6 +16,12 @@ O site foi criado pelo **Lucas** em outubro de 2026 e publicado em `jeanfelipe.m
 
 O portfólio anterior (página única bilíngue, out/2026) está no histórico do git, no commit `435dc9f`.
 
+## Home na identidade nova (23/12/2026)
+
+A página inicial está na identidade nova (logotipo "jeanfelipe" com o dado no pingo, Tinta e Papel, cantos redondos), com as animações da versão anterior refeitas nela e mais leves: carregamento uma vez por visita, abertura comandada pela rolagem, rolagem suave (Lenis) e animações que pausam fora da tela.
+
+Ela é gerada pelo repositório da marca (`jean-felipe-marca`, `_fonte/lp.py --site`), que escreve `index.html`, `assets/fontes/` (Plus Jakarta Sans e JetBrains Mono, licença OFL, só com os caracteres usados), `assets/brand/favicon-jf.svg` e `assets/brand/og-jean-felipe.jpg`. Para mudar a home, edite o gerador e rode de novo. As outras páginas seguem na identidade anterior por enquanto.
+
 ## Outras pastas
 
 - `marca/`: kit da marca (logos, símbolos, `tokens.css`), gerado por `marca/_fonte/gerar_marca.py`. Para mudar a marca, edite o gerador e rode de novo.
