@@ -93,6 +93,10 @@ html.carregando-ativo{overflow:hidden}
 .ab-foto{position:absolute;inset:0;overflow:hidden}
 .ab-retrato{position:absolute;top:0;right:max(0px,calc(50% - 720px));height:100%;aspect-ratio:1122/1402}
 .ab-retrato img{display:block;width:100%;height:100%;object-fit:cover}
+.ab-retrato .ab-olho{position:absolute;object-fit:fill;opacity:0;pointer-events:none}
+.ab-luz{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,246,214,.95) 0,rgba(255,214,120,.7) 9%,rgba(240,180,70,.26) 24%,rgba(240,180,70,.07) 42%,rgba(240,180,70,0) 60%)}
+.ab-luz.alvo::before,.ab-luz.alvo::after{content:'';position:absolute;left:50%;top:50%;width:240%;height:2.4%;transform:translate(-50%,-50%) rotate(-12deg);background:linear-gradient(90deg,rgba(255,214,120,0),rgba(255,236,180,.85) 50%,rgba(255,214,120,0))}
+.ab-luz.alvo::after{width:2.4%;height:240%;background:linear-gradient(rgba(255,214,120,0),rgba(255,236,180,.85) 50%,rgba(255,214,120,0))}
 .ab-retrato::before,.ab-retrato::after{content:'';position:absolute;inset:-1px;pointer-events:none}
 .ab-retrato::before{background:linear-gradient(90deg,#16140F 0%,rgba(22,20,15,.85) 12%,rgba(22,20,15,0) 42%),linear-gradient(270deg,#16140F 0%,rgba(22,20,15,0) 22%)}
 .ab-retrato::after{background:linear-gradient(0deg,#16140F 0%,rgba(22,20,15,0) 30%),linear-gradient(180deg,rgba(22,20,15,.6) 0%,rgba(22,20,15,0) 16%)}
@@ -451,7 +455,7 @@ html.carregando-ativo{overflow:hidden}
 
 /* celular */
 @media (max-width:760px){
- body{font-size:16px}
+ body{font-size:15px}
  html{scroll-padding-top:68px}
  .wrap{padding:0 20px}
  .topo .wrap{height:68px}
@@ -460,7 +464,7 @@ html.carregando-ativo{overflow:hidden}
  .topo .menu{display:inline-flex}
  .menu-painel{display:flex;flex-direction:column;gap:32px;position:fixed;top:68px;left:0;right:0;bottom:0;z-index:29;background:var(--tinta);color:var(--papel);padding:32px 20px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .25s,transform .25s}
  .menu-painel.aberto{opacity:1;pointer-events:auto;transform:none}
- .menu-painel nav{display:flex;flex-direction:column;gap:18px;font-size:28px;font-weight:700;letter-spacing:-.01em}
+ .menu-painel nav{display:flex;flex-direction:column;gap:18px;font-size:24px;font-weight:700;letter-spacing:-.01em}
  .menu-painel .btn{align-self:flex-start}
  .ab-tela-logo{min-height:clamp(480px,calc(100svh - 68px),760px);padding:40px 20px 100px}
  .ab-logo{width:84vw}
@@ -470,17 +474,33 @@ html.carregando-ativo{overflow:hidden}
  .ab-retrato::before{background:linear-gradient(90deg,#16140F 0%,rgba(22,20,15,0) 12%),linear-gradient(270deg,#16140F 0%,rgba(22,20,15,0) 12%)}
  .ab-retrato::after{background:linear-gradient(0deg,#16140F 0%,#16140F 4%,rgba(22,20,15,0) 42%),linear-gradient(180deg,#16140F 0%,rgba(22,20,15,0) 14%)}
  .ab-texto{align-items:flex-end;padding-bottom:clamp(40px,7vh,64px)}
- .ab-titulo{font-size:clamp(40px,11vw,58px)}
+ .ab-titulo{font-size:clamp(32px,9.2vw,44px)}
+ .ab-sub{font-size:16px}
  .ab-sub{margin-top:18px}
  .ab-acoes{margin-top:26px}
  .heroi{padding-top:80px}
  .heroi>.wrap,.abre,.anat,.mec,.como,.passo1,.calc,.quem,.faq,.rod-g{grid-template-columns:1fr;gap:32px}
  .heroi>.wrap>*,.passo1>*,.calc>*{min-width:0}
- h1{font-size:44px}
- .h-heroi{font-size:44px}
- h2{font-size:36px}
- .final h2{font-size:38px}
- .lede{font-size:17px}
+ /* tipografia do celular (23/12, pedido do Jean: "a copy é pensada pra pc, em mobile ficou muito grande").
+    Títulos caem para cerca de metade do desktop; números de destaque e títulos de cartão acompanham. */
+ h1,.h-heroi{font-size:34px}
+ h2{font-size:28px}
+ h3{font-size:20px}
+ .final h2{font-size:30px}
+ .lede{font-size:16px}
+ .card h3{font-size:22px}
+ .tres-cab strong{font-size:19px}
+ .tres-g strong{font-size:30px}
+ .dores h3,.raiox-g h4,.cadeia .fim strong{font-size:17px}
+ .fecho{font-size:18px}
+ .raiox h3,.calc h3,.instr-v b{font-size:24px}
+ .insp h3,.saida strong{font-size:26px}
+ .etapas h3,.artigos h3{font-size:19px}
+ .ficha h3{font-size:20px}
+ .proj h3{font-size:18px}
+ .artigos .simb{font-size:32px}
+ .perg{font-size:17px}
+ .rod-frase{font-size:18px}
  .sec{padding:80px 0}
  .painel{margin:0 8px;border-radius:24px;padding:72px 0}
  .abre{margin-bottom:36px;gap:16px}
@@ -490,7 +510,7 @@ html.carregando-ativo{overflow:hidden}
  .abas button{flex:none}
  .linha{grid-template-columns:1fr auto;gap:6px 12px}
  .linha .d{grid-column:1 / -1;grid-row:2}
- .linha .v{font-size:18px}
+ .linha .v{font-size:17px}
  .mesa[data-estado=divergir] [data-linhas] .linha:nth-child(2){transform:translateX(10px)}
  .mesa[data-estado=divergir] [data-linhas] .linha:nth-child(3){transform:translateX(4px)}
  .perg-l{flex-direction:column;gap:4px}
@@ -528,7 +548,7 @@ html.carregando-ativo{overflow:hidden}
 <div class="ab-tela-logo"><svg class="ab-logo" viewBox="0 0 4737.00 1001.50" role="img" aria-label="Jean Felipe" style="color:#F7F4EE;--dado:#D4AF37"><use href="#logotipo" width="4737.00" height="1001.50"/></svg><span class="ab-dica">Role para baixo<i></i></span></div>
 <svg class="ab-cena" aria-hidden="true"><g data-camera style="color:#F7F4EE;--dado:#D4AF37"><use data-letras href="#lg-letras"/><use href="#lg-dado"/></g></svg>
 <div class="ab-quadro">
-<div class="ab-foto"><div class="ab-retrato"><img src="/assets/images/jean-retrato.webp" alt="Jean Felipe" width="1122" height="1402" fetchpriority="high"></div></div>
+<div class="ab-foto"><div class="ab-retrato"><img src="/assets/images/jean-retrato.webp" alt="Jean Felipe" width="2244" height="2804" fetchpriority="high"><img class="ab-olho" src="/assets/images/olho-brilho.webp" alt="" aria-hidden="true" style="left:44.5633%;top:34.9501%;width:25.8467%;height:6.0628%"><i class="ab-luz alvo" style="left:49.3494%;top:37.5321%;width:2.3173%"></i><i class="ab-luz" style="left:65.5348%;top:37.6320%;width:2.3173%"></i></div></div>
 <div class="ab-texto"><div class="wrap">
 <h1 class="ab-titulo"><span class="ab-linha"><span>IA que acerta</span></span><span class="ab-linha"><span>começa em</span></span><span class="ab-linha"><span>dado <span class="conferido">correto<span class="pt">.</span></span></span></span></h1>
 <p class="ab-sub">Construo o sistema, os dados e a IA do seu negócio.</p>
@@ -844,15 +864,15 @@ addEventListener('scroll', aoRolar, {passive: true});
 /* Abertura: o logotipo no seco; ao rolar, a câmera mergulha no dado, o dado vira a janela,
    a foto passa por dentro dela e a janela cresce até tomar a tela; aí sobe a frase.
    p vai de 0 a 1 enquanto o palco fica preso. */
-const L = {"x0": -64.5, "y0": -780.0, "x1": 4672.5, "y1": 221.5, "mu": 126.12, "mv": -692.5, "lado": 175.0};
+const L = {"x0": -64.5, "y0": -780.0, "x1": 4672.5, "y1": 221.5, "mu": 126.12, "mv": -692.5, "lado": 175.0, "olho": {"x": 0.49349, "y": 0.37532, "d": 0.01997}};
 let quadroAbertura = null;
 if(ab && (!parado || quadroFixo !== null)){
   const palco = ab.querySelector('.ab-palco'), cena = ab.querySelector('.ab-cena');
   const camera = cena.querySelector('[data-camera]'), letras = cena.querySelector('[data-letras]');
-  const quadro = ab.querySelector('.ab-quadro'), retrato = ab.querySelector('.ab-retrato');
+  const quadro = ab.querySelector('.ab-quadro'), retrato = ab.querySelector('.ab-retrato'), brilhos = [...ab.querySelectorAll('.ab-olho,.ab-luz')];
   const linhas = [...ab.querySelectorAll('.ab-linha > span')];
   const sub = ab.querySelector('.ab-sub'), acoes = ab.querySelector('.ab-acoes'), dica = ab.querySelector('.ab-dica');
-  let W = 1, H = 1, k0 = 1, k1 = 1, F0x = 0, F0y = 0, curso = 1, topoAb = 0, rdx = 0, rdy = 0, visivel = true;
+  let W = 1, H = 1, k0 = 1, k1 = 1, F0x = 0, F0y = 0, curso = 1, topoAb = 0, P0x = 0, P0y = 0, irisD = 1, smax = 1, visivel = true;
   let ultimo = -1, cenaVisivel = true, sobre = null;
   ab.classList.add('is-ativa');
   const medir = () => {
@@ -871,8 +891,13 @@ if(ab && (!parado || quadroFixo !== null)){
     retrato.style.transform = 'none';
     const rp = palco.getBoundingClientRect(), rr = retrato.getBoundingClientRect();
     retrato.style.transform = antes;
-    rdx = W / 2 - (rr.left - rp.left + rr.width / 2);
-    rdy = H / 2 - (rr.top - rp.top + rr.height * .4);
+    /* o olho: onde ele fica na foto parada, o tamanho da íris na tela e o zoom máximo
+       (no máximo 3 vezes o pixel da foto, para não esfarelar) */
+    P0x = rr.left - rp.left + L.olho.x * rr.width;
+    P0y = rr.top - rp.top + L.olho.y * rr.height;
+    irisD = L.olho.d * rr.height;
+    smax = Math.max(1, 3 * 1122 / rr.width);
+    retrato.style.transformOrigin = `${(L.olho.x * 100).toFixed(3)}% ${(L.olho.y * 100).toFixed(3)}%`;
   };
   medir();
   addEventListener('resize', medir);
@@ -911,9 +936,14 @@ if(ab && (!parado || quadroFixo !== null)){
     quadro.style.clipPath = janela(Fx, Fy, L.lado * k);
     quadro.style.opacity = trecho(p, .04, .12);
     if(ab.classList.contains('is-pronta')) dica.style.opacity = 1 - trecho(p, 0, .03);
-    const r = suave(trecho(p, .42, .8));
-    /* o rosto acompanha a janela enquanto ela vai para o centro */
-    retrato.style.transform = `translate3d(${((rdx + Fx - W / 2) * (1 - r)).toFixed(1)}px,${((rdy + Fy - H / 2) * (1 - r)).toFixed(1)}px,0) scale(${(1.16 - .16 * r).toFixed(4)})`;
+    /* O dado abre no olho, bem no reflexo de luz, que brilha em ouro; a íris cresce com a janela.
+       Depois a foto se afasta do olho até o retrato inteiro e o brilho se apaga. */
+    const sOlho = Math.min(smax, Math.max(1, .8 * L.lado * k / irisD));
+    const r = suave(trecho(p, .3, .82));
+    const S = Math.pow(sOlho, 1 - r);
+    retrato.style.transform = `translate3d(${((Fx - P0x) * (1 - r)).toFixed(1)}px,${((Fy - P0y) * (1 - r)).toFixed(1)}px,0) scale(${S.toFixed(4)})`;
+    const b = (1 - trecho(p, .42, .64)).toFixed(3);
+    brilhos.forEach(el => { el.style.opacity = b; });
     linhas.forEach((l, i) => {
       const t = saida(trecho(p, .72 + i * .045, .84 + i * .045));
       l.style.transform = `translate3d(0,${((1 - t) * 135).toFixed(2)}%,0)`;
