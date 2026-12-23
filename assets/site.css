@@ -837,3 +837,13 @@ html.carregando-ativo{overflow:hidden}
   .ab-sub{margin-top:18px}
   .ab-acoes{margin-top:26px}
 }
+
+/* Serviços: 7 frentes + célula "por onde começar" (marca ampliada, 23/12/2026) */
+.capabilities.cap-oito{grid-template-columns:repeat(4,1fr)}
+.capabilities strong{color:#13110e}
+.capabilities .cap-cta{background:#d9cba9;display:flex;flex-direction:column}
+.capabilities .cap-cta .text-link{color:#13110e}
+.capabilities .cap-cta p{color:#4f4638}
+.capabilities .cap-cta .text-link{margin-top:auto;padding-top:16px}
+@media(max-width:980px){.capabilities.cap-oito{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.capabilities.cap-oito{grid-template-columns:1fr}}

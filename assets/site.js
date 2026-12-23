@@ -514,7 +514,7 @@ if(sim){
     if(outHours) outHours.textContent = `${yearlyHours.toLocaleString('pt-BR')} h/ano`;
     if(outDays) outDays.textContent = `${workDays} dias úteis/ano`;
     if(outWa){
-      const msg = `Olá, Jean. Simulei meu cenário no site: hoje temos cerca de ${p} pessoa(s) dedicando ~${h}h/semana (${yearlyHours}h/ano) em conferências e planilhas manuais. Quero conversar sobre o Diagnóstico da Fundação dos Dados.`;
+      const msg = `Olá, Jean. Simulei meu cenário no site: hoje temos cerca de ${p} pessoa(s) dedicando ~${h}h/semana (${yearlyHours}h/ano) em conferências e planilhas manuais. Quero conversar sobre o diagnóstico.`;
       outWa.href = 'https://wa.me/5531997884757?text=' + encodeURIComponent(msg);
     }
   }
@@ -586,7 +586,7 @@ if(diag){
   finish?.addEventListener('click', ()=>{
     const v = getValues();
     const parts = [
-      'Olá, Jean. Vim pelo site e quero entender a Fundação dos Dados da minha empresa.',
+      'Olá, Jean. Vim pelo site e quero conversar sobre um projeto na minha empresa.',
       '',
       `Situação: ${v.dor}`,
       `Fontes atuais: ${v.fontes.join(', ')}`,
@@ -595,7 +595,7 @@ if(diag){
     ];
     const origin = utm();
     if(origin) parts.push(`Origem: ${origin}`);
-    parts.push('', 'Quero conversar sobre o Diagnóstico da Fundação dos Dados.');
+    parts.push('', 'Quero conversar sobre o diagnóstico.');
     const url = 'https://wa.me/5531997884757?text=' + encodeURIComponent(parts.join('\n'));
     window.open(url, '_blank', 'noopener,noreferrer');
   });
