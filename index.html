@@ -506,8 +506,10 @@ html.carregando-ativo{overflow:hidden}
  .abre{margin-bottom:36px;gap:16px}
  .cards3,.tres-g,.dores,.raiox-g,.proj,.artigos,.principios,.insp-g,.saida-g{grid-template-columns:1fr}
  .mesa{padding:20px;border-radius:24px}
- .abas{overflow-x:auto}
- .abas button{flex:none}
+ /* as três abas da mesa cabem na largura (antes rolavam de lado e a terceira ficava escondida, 23/12) */
+ .abas{display:grid;grid-template-columns:repeat(3,1fr);border-radius:20px}
+ .abas button{white-space:normal;text-wrap:balance;line-height:1.25;font-size:12.5px;padding:9px 6px;border-radius:16px}
+ .abas .aba-n{display:none}
  .linha{grid-template-columns:1fr auto;gap:6px 12px}
  .linha .d{grid-column:1 / -1;grid-row:2}
  .linha .v{font-size:17px}
@@ -572,9 +574,9 @@ html.carregando-ativo{overflow:hidden}
 <div class="mesa-top"><div><h3>Mesa de conciliação · motor interativo</h3><p>Teste cenários reais e veja como a regra reconcilia os números</p></div>
 <span class="vivo"><i></i>Interativo</span></div>
 <div class="abas" role="tablist">
-<button role="tab" aria-selected="true" data-cen="vendas">01 · Vendas do Mês</button>
-<button role="tab" aria-selected="false" data-cen="cac">02 · CAC & Atribuição</button>
-<button role="tab" aria-selected="false" data-cen="caixa">03 · Competência × Caixa</button></div>
+<button role="tab" aria-selected="true" data-cen="vendas"><span class="aba-n">01 · </span>Vendas do Mês</button>
+<button role="tab" aria-selected="false" data-cen="cac"><span class="aba-n">02 · </span>CAC & Atribuição</button>
+<button role="tab" aria-selected="false" data-cen="caixa"><span class="aba-n">03 · </span>Competência × Caixa</button></div>
 <div class="estados"><button data-est="divergir">1. Divergir</button><button data-est="pausar">2. Pausar</button><button data-est="alinhar">3. Alinhar</button><button data-est="explicar">4. Explicar</button></div>
 <div class="perg-l"><p class="perg" data-perg></p><span class="estado" data-estado-txt></span></div>
 <div data-linhas></div>
