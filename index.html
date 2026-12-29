@@ -85,58 +85,59 @@ h3{font-size:26px;letter-spacing:-.015em}
 .areia{background:var(--areia)}
 .abre{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}
 .abre .lede{padding-bottom:6px}
+.abre-curta{grid-template-columns:1fr;margin-bottom:40px}
 
-/* 2. a demonstração: a mesma pergunta, com e sem a regra escrita */
-.demo{background:var(--tinta);color:var(--papel);border-radius:32px;padding:32px;box-shadow:0 30px 60px -34px rgba(22,20,15,.55)}
-.demo-cab{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.demo-cab strong{display:flex;align-items:center;gap:10px;font-size:18px}
-.demo-cab strong i{width:10px;height:10px;border-radius:3px;background:var(--papel)}
-.demo-cab span{display:block;font-size:14px;color:var(--nevoa);margin-top:2px}
-.troca{display:flex;background:var(--grafite);border-radius:999px;padding:4px;gap:4px}
-.troca button{font-size:14px;font-weight:600;color:var(--nevoa);padding:10px 18px;border-radius:999px;transition:background .25s,color .25s}
-.troca button[aria-pressed=true]{background:var(--papel);color:var(--tinta)}
-.pergunta{display:flex;justify-content:flex-end;margin:28px 0 22px}
-.bolha{border-radius:20px;padding:14px 18px;font-size:16px;line-height:1.45}
-.bolha.eu{background:var(--papel);color:var(--tinta);font-weight:600;border-bottom-right-radius:6px;max-width:440px}
-.demo-g{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
-.demo-t{font-size:13px;font-weight:600;color:var(--nevoa);margin-bottom:10px}
-.fonte{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 14px;background:var(--grafite);border-radius:16px;padding:14px 16px;margin-bottom:8px;transition:opacity .4s,box-shadow .4s}
-.fonte .chip{background:var(--tinta);color:var(--papel);justify-self:start}
-.fonte .d{font-size:14px;color:var(--nevoa);line-height:1.35}
-.fonte .v{font-size:20px;font-weight:750;letter-spacing:-.015em;font-feature-settings:'tnum' 1;white-space:nowrap}
-.fonte .tag,.fonte .conta{grid-column:1/-1;font-style:normal;font-size:13.5px;display:none}
-.fonte .tag{font-weight:700}
-.fonte .conta{color:var(--nevoa);font-feature-settings:'tnum' 1}
-.demo[data-modo=sem] .fonte[data-f=mkt]{box-shadow:inset 0 0 0 1.5px rgba(247,244,238,.6)}
-.demo[data-modo=sem] .fonte[data-f=mkt] .tag-sem{display:block;color:var(--papel)}
-.demo[data-modo=com] .fonte[data-f=crm],.demo[data-modo=com] .fonte[data-f=fin]{box-shadow:inset 0 0 0 1.5px var(--ouro)}
-.demo[data-modo=com] .fonte[data-f=crm] .conta,.demo[data-modo=com] .fonte .tag-com{display:block}
-.demo[data-modo=com] .fonte .tag-com{color:var(--ouro)}
-.demo[data-modo=com] .fonte[data-f=mkt]{opacity:.38}
-.regra{border-radius:16px;padding:14px 16px;margin-top:12px;border:1.5px dashed rgba(247,244,238,.22);transition:border-color .4s,background .4s}
-.regra span{font-size:13px;font-weight:600;color:var(--nevoa)}
-.regra p{font-size:15px;font-weight:600;margin-top:2px}
-.demo[data-modo=com] .regra{border:1.5px solid var(--ouro);background:rgba(212,175,55,.08)}
-.bolha.ia{background:var(--grafite);border-bottom-left-radius:6px;padding:18px 20px}
-.quem-ia{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--nevoa);margin-bottom:8px}
-.quem-ia i{width:8px;height:8px;border-radius:2px;background:var(--papel)}
-.bolha.ia p{font-size:20px;font-weight:600;line-height:1.45;letter-spacing:-.01em}
+/* 2. a demonstração: um chat de verdade, que cabe numa tela do celular */
+.demo-l{display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:72px;align-items:center}
+.demo{background:var(--tinta);color:var(--papel);border-radius:28px;padding:22px 24px 24px;box-shadow:0 30px 60px -34px rgba(22,20,15,.55)}
+.demo-cab{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1.5px solid rgba(247,244,238,.08)}
+.av{width:38px;height:38px;border-radius:12px;background:var(--grafite);display:grid;place-items:center;flex:none}
+.av i{width:12px;height:12px;border-radius:3px;background:var(--papel)}
+.demo-cab strong{display:block;font-size:16px;line-height:1.3}
+.demo-cab div span{display:block;font-size:13px;color:var(--nevoa)}
+.chat{display:flex;flex-direction:column;gap:10px;padding:18px 0 14px}
+.bolha{border-radius:18px;padding:12px 16px;line-height:1.45;max-width:88%}
+.bolha.eu{align-self:flex-end;background:var(--papel);color:var(--tinta);font-size:16px;font-weight:600;border-bottom-right-radius:6px}
+.bolha.ia{align-self:flex-start;background:var(--grafite);border-bottom-left-radius:6px;min-height:52px}
+.bolha.ia p{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .bolha.ia p b{font-weight:800;font-feature-settings:'tnum' 1;white-space:nowrap}
 .bolha.ia .conferido::before,.bolha.ia .conferido::after{height:.09em}
-.bolha.ia small{display:block;font-size:13px;color:var(--nevoa);margin-top:10px;font-weight:500;letter-spacing:0}
-.obs{font-size:15px;color:var(--nevoa);margin-top:16px;line-height:1.55;transition:opacity .3s}
-.digita{display:none;gap:5px;padding:10px 0 6px}
+.bolha.ia small{display:block;font-size:12.5px;color:var(--nevoa);margin-top:8px;font-weight:500;letter-spacing:0}
+.bastidor{border-radius:18px;padding:14px;box-shadow:inset 0 0 0 1.5px rgba(247,244,238,.1)}
+.bastidor-t{font-size:12.5px;font-weight:600;color:var(--nevoa);margin-bottom:10px}
+.fontes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fonte{border-radius:12px;padding:10px 11px;background:var(--grafite);transition:opacity .4s,box-shadow .4s}
+.fonte span{display:block;font-size:12px;font-weight:600;color:var(--nevoa)}
+.fonte b{display:block;font-size:17px;font-weight:750;letter-spacing:-.015em;font-feature-settings:'tnum' 1;white-space:nowrap;margin-top:2px}
+.fonte .v-com,.fonte .conta,.fonte .tag{display:none}
+.fonte .conta{font-size:11.5px;color:var(--nevoa);line-height:1.3;margin-top:2px;font-feature-settings:'tnum' 1}
+.fonte .tag{font-style:normal;font-size:11.5px;font-weight:700;margin-top:4px}
+.demo[data-modo=sem] .fonte[data-f=mkt]{box-shadow:inset 0 0 0 1.5px rgba(247,244,238,.6)}
+.demo[data-modo=sem] .fonte .tag-sem{display:block}
+.demo[data-modo=com] .fonte[data-f=crm],.demo[data-modo=com] .fonte[data-f=fin]{box-shadow:inset 0 0 0 1.5px var(--ouro)}
+.demo[data-modo=com] .fonte .tag-com{display:block;color:var(--ouro)}
+.demo[data-modo=com] .fonte .v-sem{display:none}
+.demo[data-modo=com] .fonte .v-com,.demo[data-modo=com] .fonte .conta{display:block}
+.demo[data-modo=com] .fonte[data-f=mkt]{opacity:.35}
+.regra{display:flex;gap:5px;flex-wrap:wrap;align-items:baseline;margin-top:10px;font-size:13.5px;line-height:1.4}
+.regra span{color:var(--nevoa);font-weight:600}
+.regra p{font-weight:600}
+.troca{display:grid;grid-template-columns:1fr 1fr;background:var(--grafite);border-radius:999px;padding:4px;gap:4px;margin-top:16px}
+.troca button{font-size:14px;font-weight:600;color:var(--nevoa);padding:11px 10px;border-radius:999px;transition:background .25s,color .25s}
+.troca button[aria-pressed=true]{background:var(--papel);color:var(--tinta)}
+.digita{display:none;gap:5px;padding:9px 0}
 .digita i{width:7px;height:7px;border-radius:999px;background:var(--nevoa);animation:pisca 1s ease-in-out infinite}
 .digita i:nth-child(2){animation-delay:.15s}.digita i:nth-child(3){animation-delay:.3s}
 @keyframes pisca{50%{opacity:.25}}
-.resposta.pensando .digita{display:flex}
-.resposta.pensando [data-resp]{display:none}
-.resposta.pensando .obs{opacity:0}
-.resposta.chegou [data-resp]{animation:entra .45s var(--suave) both}
-.demo-pe{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-top:48px}
-.demo-pe p{font-size:18px;color:var(--pedra);max-width:560px}
-.demo-pe b{color:var(--tinta)}
-.demo-pe .tese{font-size:32px;font-weight:750;letter-spacing:-.02em;line-height:1.2;color:var(--tinta)}
+.demo-l.pensando .digita{display:flex}
+.demo-l.pensando [data-resp]{display:none}
+.demo-l.pensando .obs{opacity:0}
+.demo-l.chegou [data-resp]{animation:entra .45s var(--suave) both}
+.demo-lado .obs{font-size:21px;font-weight:650;letter-spacing:-.01em;line-height:1.45;transition:opacity .3s;min-height:5.8em}
+.demo-lado .porque{font-size:17px;color:var(--pedra);margin-top:20px;max-width:520px}
+.demo-lado .nome{font-size:17px;color:var(--pedra);margin-top:16px;max-width:520px}
+.demo-lado .nome b{color:var(--tinta)}
+.demo-lado .tese{font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1.2;margin-top:28px}
 
 /* 3. qual é o seu caso */
 .casos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -256,7 +257,8 @@ h3{font-size:26px;letter-spacing:-.015em}
 /* telas médias */
 @media (max-width:1100px){
  .heroi-foto{opacity:.4}
- .diag,.quem,.faq,.demo-g{grid-template-columns:1fr;gap:40px}
+ .diag,.quem,.faq,.demo-l{grid-template-columns:1fr;gap:40px}
+ .demo-lado .obs{min-height:0}
 }
 
 /* celular */
@@ -287,21 +289,38 @@ h3{font-size:26px;letter-spacing:-.015em}
  .heroi-foto img{object-position:50% 18%}
  .heroi-foto::after{background:linear-gradient(180deg,#16140F 0%,rgba(22,20,15,0) 24%),linear-gradient(0deg,#16140F 0%,rgba(22,20,15,0) 30%)}
  .sec{padding:80px 0}
- .abre,.demo-pe,.casos,.cards3,.diag,.quem,.faq,.rod-g{grid-template-columns:1fr;gap:16px}
+ .abre,.casos,.cards3,.diag,.quem,.faq,.rod-g{grid-template-columns:1fr;gap:16px}
  .abre{margin-bottom:32px}
- .demo{padding:20px 16px;border-radius:24px;margin:0 -8px}
- .demo-cab{flex-direction:column;align-items:stretch}
- .troca{display:grid;grid-template-columns:1fr 1fr}
- .troca button{padding:10px 6px;font-size:13.5px}
- .pergunta{margin:22px 0 18px}
- .bolha.eu{max-width:none}
- .fonte{grid-template-columns:auto 1fr;gap:6px 12px}
- .fonte .v{font-size:17px;justify-self:end}
- .fonte .d{grid-column:1/-1;grid-row:2}
+ #demo{padding-top:44px}
+ #demo .abre-curta{margin-bottom:18px}
+ .demo-l{gap:22px}
+ .demo{padding:16px 14px;border-radius:24px;margin:0 -8px}
+ .demo-cab{padding-bottom:12px}
+ .av{width:34px;height:34px;border-radius:10px}
+ .chat{padding:14px 0 12px;gap:8px}
+ .bolha{padding:10px 14px}
+ .bolha.eu{font-size:15px}
  .bolha.ia p{font-size:17px}
- .demo-pe{margin-top:32px}
- .demo-pe p{font-size:16px}
- .demo-pe .tese{font-size:24px}
+ .bastidor{padding:10px}
+ .fontes{gap:5px}
+ .fonte{padding:9px 8px}
+ .fonte span{font-size:11.5px}
+ .fonte b{font-size:14px}
+ .regra{font-size:13px}
+ .troca{margin-top:12px}
+ .troca button{font-size:13.5px;padding:10px 6px}
+ .demo-lado .obs{font-size:17px}
+ .demo-lado .porque{font-size:15px;margin-top:12px}
+ .demo-lado .nome{font-size:15px;margin-top:12px}
+ .demo-lado .tese{font-size:24px;margin-top:16px}
+ /* a demo inteira, do título ao botão, cabe numa tela de celular pequeno (360x640, já sem as barras do navegador) */
+ #demo .rot{display:none}
+ #demo h2{margin-top:0;font-size:28px}
+ .demo-cab{gap:10px;padding-bottom:10px}
+ .av{width:30px;height:30px;border-radius:9px}
+ .demo-cab strong{font-size:15px;line-height:1.25}
+ .demo-cab div span{font-size:12px}
+ .fonte .conta,.demo[data-modo=com] .fonte .conta,.bolha.ia small{display:none}
  .casos,.cards3{gap:16px}
  .caso h3{font-size:21px}
  .card{padding:24px}
@@ -347,27 +366,30 @@ h3{font-size:26px;letter-spacing:-.015em}
 </section>
 
 <section class="sec" id="demo"><div class="wrap">
-<div class="abre reveal"><div><p class="rot">Veja funcionando</p>
-<h2>A mesma pergunta.<br>Três respostas<span class="pt">.</span></h2></div>
-<p class="lede">O CRM soma os pedidos, o marketing soma o que o anúncio diz que trouxe e o financeiro soma o que entrou no caixa. Cada área está certa na própria conta. Ligada às três, a IA escolhe uma e responde com toda a certeza.</p></div>
+<div class="abre abre-curta reveal"><div><p class="rot">Veja funcionando</p>
+<h2>A mesma pergunta.<br>Três respostas<span class="pt">.</span></h2></div></div>
+<div class="demo-l">
 <div class="demo reveal" data-demo data-modo="sem">
-<div class="demo-cab"><div><strong><i></i>Assistente de IA</strong><span>Exemplo com dados fictícios</span></div>
-<div class="troca" role="group" aria-label="Como a IA responde"><button type="button" data-modo-btn="sem" aria-pressed="true">Sem regra escrita</button><button type="button" data-modo-btn="com" aria-pressed="false">Com a regra escrita</button></div></div>
-<div class="pergunta"><p class="bolha eu">Quanto vendemos em novembro?</p></div>
-<div class="demo-g">
-<div><p class="demo-t">O que a IA lê</p>
-<div class="fonte" data-f="crm"><span class="chip">CRM</span><span class="d">Pedidos lançados</span><b class="v">R$ 248 mil</b><em class="conta">R$ 248 mil menos R$ 12 mil cancelados = R$ 236 mil</em><em class="tag tag-com">Confere</em></div>
-<div class="fonte" data-f="mkt"><span class="chip">Marketing</span><span class="d">Vendas que o anúncio diz que trouxe</span><b class="v">R$ 271 mil</b><em class="tag tag-sem">A IA usou este</em></div>
-<div class="fonte" data-f="fin"><span class="chip">Financeiro</span><span class="d">Pagamentos recebidos</span><b class="v">R$ 236 mil</b><em class="tag tag-com">Confere</em></div>
-<div class="regra"><span>Regra escrita</span><p data-regra>Nenhuma. Cada área conta do seu jeito.</p></div>
+<div class="demo-cab"><span class="av" aria-hidden="true"><i></i></span><div><strong>Assistente de IA</strong><span>Exemplo com dados fictícios</span></div></div>
+<div class="chat">
+<p class="bolha eu">Quanto vendemos em novembro?</p>
+<div class="bolha ia" aria-live="polite"><span class="digita" aria-hidden="true"><i></i><i></i><i></i></span><p data-resp>Em novembro vocês venderam <b>R$ 271 mil</b>.</p></div>
 </div>
-<div class="resposta" aria-live="polite"><p class="demo-t">Resposta</p>
-<div class="bolha ia"><span class="quem-ia"><i></i>Assistente</span><span class="digita" aria-hidden="true"><i></i><i></i><i></i></span><p data-resp>Em novembro vocês venderam <b>R$ 271 mil</b>.</p></div>
-<p class="obs" data-obs>A IA usou o número do marketing. Nada na resposta avisa que as outras duas fontes discordam.</p></div>
+<div class="bastidor"><p class="bastidor-t">O que a IA leu para responder</p>
+<div class="fontes">
+<div class="fonte" data-f="crm"><span>CRM</span><b class="v-sem">R$ 248 mil</b><b class="v-com">R$ 236 mil</b><small class="conta">248 − 12 cancelados</small><em class="tag tag-com">Confere</em></div>
+<div class="fonte" data-f="mkt"><span>Marketing</span><b>R$ 271 mil</b><em class="tag tag-sem">A IA usou</em></div>
+<div class="fonte" data-f="fin"><span>Financeiro</span><b>R$ 236 mil</b><em class="tag tag-com">Confere</em></div>
 </div>
+<div class="regra"><span>Regra escrita:</span><p data-regra>nenhuma. Cada área conta do seu jeito.</p></div>
 </div>
-<div class="demo-pe reveal"><p>Essa regra escrita tem nome: <b>contrato de métricas</b>. Ela diz o que conta como venda e quem responde por esse número.</p>
+<div class="troca" role="group" aria-label="Como a IA responde"><button type="button" data-modo-btn="sem" aria-pressed="true">Sem regra escrita</button><button type="button" data-modo-btn="com" aria-pressed="false">Com a regra escrita</button></div>
+</div>
+<div class="demo-lado reveal"><p class="obs" data-obs>A IA usou o número do marketing. Nada na resposta avisa que as outras duas fontes discordam.</p>
+<p class="porque">O CRM soma os pedidos, o marketing soma o que o anúncio diz que trouxe e o financeiro soma o que entrou no caixa. Cada área está certa na própria conta.</p>
+<p class="nome">Essa regra escrita tem nome: <b>contrato de métricas</b>. Ela diz o que conta como venda e quem responde por esse número.</p>
 <p class="tese">IA que acerta começa em dado <span class="conferido">correto<span class="pt">.</span></span></p></div>
+</div>
 </div></section>
 
 <section class="sec areia" id="casos"><div class="wrap">
@@ -494,9 +516,9 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
 /* demonstração: a mesma pergunta, sem e com a regra escrita */
 var demo=d.querySelector('[data-demo]');
 if(demo){
- var caixa=demo.querySelector('.resposta'),resp=demo.querySelector('[data-resp]'),obs=demo.querySelector('[data-obs]'),regra=demo.querySelector('[data-regra]'),t1,t2;
- var M={sem:{r:'Em novembro vocês venderam <b>R$ 271 mil</b>.',o:'A IA usou o número do marketing. Nada na resposta avisa que as outras duas fontes discordam.',g:'Nenhuma. Cada área conta do seu jeito.'},
-  com:{r:'Em novembro vocês venderam <b class="conferido">R$ 236 mil</b>.<small>Fonte: pedidos pagos, sem os cancelados.</small>',o:'Regra: venda é pedido pago, sem os cancelados. R$ 248 mil em pedidos, menos R$ 12 mil cancelados, dá R$ 236 mil, o mesmo valor que entrou no financeiro.',g:'Venda é pedido pago, sem os cancelados.'}};
+ var caixa=d.querySelector('.demo-l'),resp=demo.querySelector('[data-resp]'),obs=d.querySelector('[data-obs]'),regra=demo.querySelector('[data-regra]'),t1,t2;
+ var M={sem:{r:'Em novembro vocês venderam <b>R$ 271 mil</b>.',o:'A IA usou o número do marketing. Nada na resposta avisa que as outras duas fontes discordam.',g:'nenhuma. Cada área conta do seu jeito.'},
+  com:{r:'Em novembro vocês venderam <b class="conferido">R$ 236 mil</b>.<small>Fonte: pedidos pagos, sem os cancelados.</small>',o:'Regra: venda é pedido pago, sem os cancelados. R$ 248 mil em pedidos, menos R$ 12 mil cancelados, dá R$ 236 mil, o mesmo valor que entrou no financeiro.',g:'venda é pedido pago, sem os cancelados.'}};
  var poe=function(m,anima){
   if(demo.getAttribute('data-modo')===m&&anima)return;
   demo.setAttribute('data-modo',m);
@@ -525,11 +547,11 @@ if(calmo||!io){rv.forEach(function(e){e.classList.add('visto')})}
 else{var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');ob.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});rv.forEach(function(e){ob.observe(e)})}
 
 /* botão flutuante: depois da primeira tela, fora da chamada final */
-var cg=d.querySelector('.concierge'),heroi=d.querySelector('.heroi'),fim=d.querySelector('.final');
+var cg=d.querySelector('.concierge'),heroi=d.querySelector('.heroi'),fim=d.querySelector('.final'),nd=d.querySelector('.demo');
 if(cg&&io){
- var passou=false,noFim=false;
- var oc=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===heroi){passou=!e.isIntersecting&&e.boundingClientRect.top<0}else{noFim=e.isIntersecting}});cg.classList.toggle('pronto',passou&&!noFim)});
- oc.observe(heroi);if(fim)oc.observe(fim);
+ var passou=false,noFim=false,naDemo=false;
+ var oc=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===heroi){passou=!e.isIntersecting&&e.boundingClientRect.top<0}else if(e.target===nd){naDemo=e.isIntersecting}else{noFim=e.isIntersecting}});cg.classList.toggle('pronto',passou&&!noFim&&!naDemo)});
+ oc.observe(heroi);if(fim)oc.observe(fim);if(nd)oc.observe(nd);
 }
 })();</script>
 </body></html>
